@@ -1,0 +1,439 @@
+# NeuroViz brain region hierarchy
+# Used by: NeuroViz > Brain Hierarchy > Organize Selected Brain (Editor menu).
+#
+# Format (2 spaces of indentation per level):
+#   Group Name :: Description shown in the UI   -> an empty group GameObject (a clickable region)
+#   - Exact mesh name                            -> moves that existing mesh GameObject into the group above
+#   (indent a mesh line under another mesh line to nest a part inside its parent mesh, e.g. Putamen in Lentiform nucleus)
+# Mesh names must match the GameObject names under the brain root (leading/trailing spaces and
+# double spaces are ignored when matching). Lines starting with # are comments.
+# Meshes not listed here are left in an 'Unsorted' group and reported in the Console.
+
+Cerebrum :: The largest part of the brain. Its folded cortex supports thought, perception, language and voluntary movement.
+  Left Hemisphere :: The left half of the cerebral cortex, divided into lobes by major sulci (grooves).
+    Frontal Lobe :: The front of each hemisphere. Responsible for planning, decision-making, voluntary movement, and (usually on the left) speech production.
+      Primary Motor Cortex :: The precentral gyrus, which sends commands for voluntary movement to the opposite side of the body.
+        - Precentral gyrus.l
+        - Precentral sulcus (Superior part)*.l
+        - Precentral sulcus (inferior part)*.l
+      Superior Frontal Region :: Upper frontal lobe involved in self-awareness, working memory and motor planning.
+        - Superior frontal gyrus.l
+        - Superior frontal sulcus.l
+        - Transverse frontopolar gyrus and sulcus*.l
+      Middle Frontal Region :: Dorsolateral prefrontal area supporting working memory, attention and executive control.
+        - Middle frontal gyrus.l
+      Inferior Frontal Gyrus :: Contains Broca's area (opercular and triangular parts), which is key for speech production and language processing in the dominant hemisphere.
+        - Opercular part of inferior frontal gyrus.l
+        - Triangular part of inferior frontal gyrus.l
+        - Orbital part of  inferior frontal gyrus.l
+        - Inferior frontal sulcus.l
+      Orbitofrontal Cortex :: The underside of the frontal lobe, involved in reward, emotion regulation and decision-making. Also includes the olfactory sulcus.
+        - Orbital gyri.l
+        - Orbital gyri (Frontomarginal gyrus and sulcus*).l
+        - Orbital sulci (H-shaped orbital sulci*).l
+        - Orbital sulci (Lateral Orbital sulcus*).l
+        - Olfactory sulcus.l
+        - Straight gyrus (Gyrus rectus).l
+      Paracentral Lobule :: Medial continuation of the motor and sensory strips that controls the leg and foot.
+        - Paracentral gyrus and sulcus*.l
+        - Paracentral sulcus.l
+    Parietal Lobe :: Behind the central sulcus. Processes touch and body position, and integrates sensory information for spatial awareness and attention.
+      Primary Somatosensory Cortex :: The postcentral gyrus, which receives touch, pain, temperature and position sense from the opposite side of the body.
+        - Postcentral gyrus.l
+        - Postcentral sulcus.l
+      Superior Parietal Lobule :: Involved in spatial orientation and visually guided reaching.
+        - Superior parietal lobule.l
+        - Intraparietal sulcus.l
+      Inferior Parietal Lobule :: The supramarginal and angular gyri, which support language, reading, calculation and attention.
+        - Supramarginal gyrus.l
+        - Angular gyrus.l
+        - Sulcus interm_prim-Jensen.l
+      Medial Parietal Cortex :: The precuneus, involved in self-reflection, episodic memory and visuospatial imagery.
+        - Precuneus.l
+        - Subparietal sulcus.l
+    Temporal Lobe :: Below the lateral sulcus. Handles hearing, language comprehension (Wernicke's area), object recognition and memory.
+      Auditory Cortex :: Transverse temporal (Heschl's) gyri and temporal plane, where sound is first processed in the cortex.
+        - Transverse temporal gyri.l
+        - Temporal plane.l
+      Lateral Temporal Cortex :: Superior, middle and inferior temporal gyri, involved in language comprehension, semantic memory and recognizing objects and faces.
+        - Superior temporal gyrus (Lateral part).l
+        - Superior temporal sulcus.l
+        - Middle temporal gyrus.l
+        - Inferior temporal sulcus.l
+        - Inferior temporal gyrus.l
+        - Temporal pole.l
+      Ventral Temporal Cortex :: The fusiform (lateral occipitotemporal) region, important for recognizing faces, words and objects.
+        - Lateral occipitotemporal gyrus.l
+        - Occipitotemporal sulcus (Lateral part*).l
+        - Collateral sulcus.l
+    Occipital Lobe :: The back of each hemisphere. This is the primary visual processing centre.
+      Primary Visual Cortex :: Located around the calcarine sulcus (cuneus and lingual gyrus). Receives visual input from the eyes via the thalamus.
+        - Calcarine sulcus.l
+        - Cuneus.l
+        - Lingual gyrus.l
+        - Occipital pole.l
+      Lateral Occipital Cortex :: Higher visual areas involved in shape and object perception.
+        - Superior occipital gyri.l
+        - Lateral occipital gyrus (Middle occipital gyrus*).l
+        - Inferior occipital gyrus and sulcus*.l
+        - Lunate sulcus.l
+        - Transverse occipital sulcus.l
+        - Anterior occipital sulcus*.l
+      Ventral Occipital Sulci :: Sulci on the underside of the occipital lobe.
+        - Posterior transverse collateral sulcus.l
+    Insular Lobe :: The insula, hidden deep within the lateral sulcus. Involved in interoception (sensing the body's internal state), taste, emotion and awareness.
+      - Insula (Subcentral gyrus and ant. and post. sulci*).l
+      - Circular sulcus of insula.l
+    Limbic Lobe :: The cingulate and parahippocampal gyri form a ring on the medial surface. They are involved in emotion, motivation and memory.
+      - Cingulate gyrus and sulcus (Middle anterior part).l
+      - Cingulate gyrus and sulcus (Middle posterior part).l
+      - Cingulate gyrus and sulcus (Posterior dorsal part).l
+      - Cingulate gyrus (Posteroventral part*).l
+      - Cingulate sulcus (Marginal part*).l
+      - Medial occipitotemporal gyrus (Parahippocampal*).l
+    Major Sulci and Fissures :: The deep grooves that divide the lobes: the central sulcus (frontal/parietal), the lateral fissure (temporal) and the parieto-occipital sulcus (parietal/occipital).
+      - Central sulcus.l
+      - Lat_Fis-ant-Horizont.l
+      - Lat_Fis-ant-Vertical.l
+      - Lat_Fis-post.l
+      - Parieto-occipital sulcus.l
+  Right Hemisphere :: The right half of the cerebral cortex, divided into lobes by major sulci (grooves).
+    Frontal Lobe :: The front of each hemisphere. Responsible for planning, decision-making, voluntary movement, and (usually on the left) speech production.
+      Primary Motor Cortex :: The precentral gyrus, which sends commands for voluntary movement to the opposite side of the body.
+        - Precentral gyrus.r
+        - Precentral sulcus (Superior part)*.r
+        - Precentral sulcus (inferior part)*.r
+      Superior Frontal Region :: Upper frontal lobe involved in self-awareness, working memory and motor planning.
+        - Superior frontal gyrus.r
+        - Superior frontal sulcus.r
+        - Transverse frontopolar gyrus and sulcus*.r
+      Middle Frontal Region :: Dorsolateral prefrontal area supporting working memory, attention and executive control.
+        - Middle frontal gyrus.r
+      Inferior Frontal Gyrus :: Contains Broca's area (opercular and triangular parts), which is key for speech production and language processing in the dominant hemisphere.
+        - Opercular part of inferior frontal gyrus.r
+        - Triangular part of inferior frontal gyrus.r
+        - Orbital part of  inferior frontal gyrus.r
+        - Inferior frontal sulcus.r
+      Orbitofrontal Cortex :: The underside of the frontal lobe, involved in reward, emotion regulation and decision-making. Also includes the olfactory sulcus.
+        - Orbital gyri.r
+        - Orbital gyri (Frontomarginal gyrus and sulcus*).r
+        - Orbital sulci (H-shaped orbital sulci*).r
+        - Orbital sulci (Lateral Orbital sulcus*).r
+        - Olfactory sulcus.r
+        - Straight gyrus (Gyrus rectus).r
+      Paracentral Lobule :: Medial continuation of the motor and sensory strips that controls the leg and foot.
+        - Paracentral gyrus and sulcus*.r
+        - Paracentral sulcus.r
+    Parietal Lobe :: Behind the central sulcus. Processes touch and body position, and integrates sensory information for spatial awareness and attention.
+      Primary Somatosensory Cortex :: The postcentral gyrus, which receives touch, pain, temperature and position sense from the opposite side of the body.
+        - Postcentral gyrus.r
+        - Postcentral sulcus.r
+      Superior Parietal Lobule :: Involved in spatial orientation and visually guided reaching.
+        - Superior parietal lobule.r
+        - Intraparietal sulcus.r
+      Inferior Parietal Lobule :: The supramarginal and angular gyri, which support language, reading, calculation and attention.
+        - Supramarginal gyrus.r
+        - Angular gyrus.r
+        - Sulcus interm_prim-Jensen.r
+      Medial Parietal Cortex :: The precuneus, involved in self-reflection, episodic memory and visuospatial imagery.
+        - Precuneus.r
+        - Subparietal sulcus.r
+    Temporal Lobe :: Below the lateral sulcus. Handles hearing, language comprehension (Wernicke's area), object recognition and memory.
+      Auditory Cortex :: Transverse temporal (Heschl's) gyri and temporal plane, where sound is first processed in the cortex.
+        - Transverse temporal gyri.r
+        - Temporal plane.r
+      Lateral Temporal Cortex :: Superior, middle and inferior temporal gyri, involved in language comprehension, semantic memory and recognizing objects and faces.
+        - Superior temporal gyrus (Lateral part).r
+        - Superior temporal sulcus.r
+        - Middle temporal gyrus.r
+        - Inferior temporal sulcus.r
+        - Inferior temporal gyrus.r
+        - Temporal pole.r
+      Ventral Temporal Cortex :: The fusiform (lateral occipitotemporal) region, important for recognizing faces, words and objects.
+        - Lateral occipitotemporal gyrus.r
+        - Occipitotemporal sulcus (Lateral part*).r
+        - Collateral sulcus.r
+    Occipital Lobe :: The back of each hemisphere. This is the primary visual processing centre.
+      Primary Visual Cortex :: Located around the calcarine sulcus (cuneus and lingual gyrus). Receives visual input from the eyes via the thalamus.
+        - Calcarine sulcus.r
+        - Cuneus.r
+        - Lingual gyrus.r
+        - Occipital pole.r
+      Lateral Occipital Cortex :: Higher visual areas involved in shape and object perception.
+        - Superior occipital gyri.r
+        - Lateral occipital gyrus (Middle occipital gyrus*).r
+        - Inferior occipital gyrus and sulcus*.r
+        - Lunate sulcus.r
+        - Transverse occipital sulcus.r
+        - Anterior occipital sulcus*.r
+      Ventral Occipital Sulci :: Sulci on the underside of the occipital lobe.
+        - Posterior transverse collateral sulcus.r
+    Insular Lobe :: The insula, hidden deep within the lateral sulcus. Involved in interoception (sensing the body's internal state), taste, emotion and awareness.
+      - Insula (Subcentral gyrus and ant. and post. sulci*).r
+      - Circular sulcus of insula.r
+    Limbic Lobe :: The cingulate and parahippocampal gyri form a ring on the medial surface. They are involved in emotion, motivation and memory.
+      - Cingulate gyrus and sulcus (Middle anterior part).r
+      - Cingulate gyrus and sulcus (Middle posterior part).r
+      - Cingulate gyrus and sulcus (Posterior dorsal part).r
+      - Cingulate gyrus (Posteroventral part*).r
+      - Cingulate sulcus (Marginal part*).r
+      - Medial occipitotemporal gyrus (Parahippocampal*).r
+    Major Sulci and Fissures :: The deep grooves that divide the lobes: the central sulcus (frontal/parietal), the lateral fissure (temporal) and the parieto-occipital sulcus (parietal/occipital).
+      - Central sulcus.r
+      - Lat_Fis-ant-Horizont.r
+      - Lat_Fis-ant-Vertical.r
+      - Lat_Fis-post.r
+      - Parieto-occipital sulcus.r
+  Basal Ganglia :: Deep nuclei that help select and initiate movements, form habits and process reward.
+    Caudate Nucleus :: A C-shaped nucleus involved in learning, memory and goal-directed behaviour.
+      - Caudate nucleus.l
+      - Caudate nucleus.r
+    Lentiform Nucleus :: A lens-shaped mass made of the putamen and the globus pallidus.
+      - Lentiform nucleus.l
+        - Putamen.l
+        - Globus pallidus.l
+      - Lentiform nucleus.r
+        - Putamen.r
+        - Globus pallidus.r
+  Limbic System :: Deep structures involved in emotion, memory formation and motivation.
+    Hippocampus :: Essential for forming new memories and spatial navigation.
+      - Hippocampus.l
+      - Hippocampus.r
+    Amygdala :: Processes emotions, especially fear and threat detection.
+      - Amygdaloid body.l
+      - Amygdaloid body.r
+    Fornix :: A C-shaped fibre bundle that carries signals from the hippocampus to the mammillary bodies and septal area.
+      - Fornix.l
+      - Fornix.r
+      - Hippocampal commissure
+    Septal Area :: Midline structures linked to reward and to connecting limbic regions.
+      - Septal nuclei
+      - Septum pellucidum
+      - Stria terminalis.l
+      - Stria terminalis.r
+  Cerebral White Matter :: Myelinated fibre tracts that connect cortical regions with each other and with the rest of the nervous system.
+    Hemispheric White Matter :: The white matter core of each hemisphere.
+      - White matter of telencephalon.l
+      - White matter of telencephalon.r
+    Commissures :: Fibre bundles that cross the midline to connect the two hemispheres.
+      - Corpus callosum
+      - Anterior commissure
+Diencephalon :: The 'between-brain' under the cerebrum. It relays sensory information and controls hormones and body regulation.
+  Thalamus :: The main relay station that passes sensory and motor signals to the cortex.
+    - Thalamus.l
+    - Lateral geniculate body.l
+    - Medial geniculate body.l
+    - Thalamus.r
+    - Lateral geniculate body.r
+    - Medial geniculate body.r
+  Hypothalamus :: Regulates body temperature, hunger, thirst, sleep and hormones through the pituitary gland.
+    - Hypothalamus
+    - Mamillary body.l
+    - Mamillary body.r
+  Epithalamus :: Includes the habenula. Connects the limbic system with the brainstem.
+    - Habenula
+    - Posterior commissure
+    - Stria medullaris thalami.l
+    - Stria medullaris thalami.r
+  Optic Pathway :: The optic chiasm (where fibres from the two eyes partly cross) and the optic tracts, which carry visual information to the thalamus.
+    - Optic chiasm.l
+    - Optic tract.l
+    - Optic chiasm.r
+    - Optic tract.r
+Brainstem :: Connects the brain to the spinal cord. Controls vital functions such as breathing and heart rate, and contains most cranial nerve nuclei.
+  Midbrain :: The top of the brainstem. Involved in eye movement, visual and auditory reflexes and motor control.
+    - Midbrain.l
+    - Superior colliculus.l
+    - Inferior colliculus.l
+    - Red nucleus.l
+    - Base of peduncle.l
+    - Interpeduncular fossa.l
+    - Nucleus of oculomotor nerve.l
+    - Accessory nucleus of oculomotor nerve.l
+    - Nucleus of trochlear nerve.l
+    - Midbrain.r
+    - Superior colliculus.r
+    - Inferior colliculus.r
+    - Red nucleus.r
+    - Base of peduncle.r
+    - Interpeduncular fossa.r
+    - Nucleus of oculomotor nerve.r
+    - Accessory nucleus of oculomotor nerve.r
+    - Nucleus of trochlear nerve.r
+  Pons :: The bulging middle of the brainstem. Relays signals to the cerebellum and helps regulate breathing and sleep.
+    - Pons.l
+    - Nucleus of abducens nerve.l
+    - Motor nucleus of facial nerve.l
+    - Superior salivatory nucleus.l
+    - Motor root of trigeminal nerve.l
+    - Sensory root of trigeminal nerve.l
+    - Pons.r
+    - Nucleus of abducens nerve.r
+    - Motor nucleus of facial nerve.r
+    - Superior salivatory nucleus.r
+    - Motor root of trigeminal nerve.r
+    - Sensory root of trigeminal nerve.r
+  Medulla Oblongata :: The lowest part of the brainstem. Controls breathing, heart rate, blood pressure, swallowing and other reflexes.
+    - Medulla oblongata.l
+      - Olive.l
+      - Pyramid of medulla oblongata.l
+    - Medulla oblongata.r
+      - Olive.r
+      - Pyramid of medulla oblongata.r
+    - Nucleus ambiguus.l
+    - Nucleus of hypoglossal nerve.l
+    - Posterior nucleus of vagus nerve.l
+    - Nucleus of solitary tract.l
+    - Inferior salivatory nucleus.l
+    - Nucleus of accessory nerve.l
+    - Anterior cochlear nucleus.l
+    - Posterior cochlear nucleus.l
+    - Vestibular nuclei.l
+    - Nucleus ambiguus.r
+    - Nucleus of hypoglossal nerve.r
+    - Posterior nucleus of vagus nerve.r
+    - Nucleus of solitary tract.r
+    - Inferior salivatory nucleus.r
+    - Nucleus of accessory nerve.r
+    - Anterior cochlear nucleus.r
+    - Posterior cochlear nucleus.r
+    - Vestibular nuclei.r
+    - Cochlear nerve
+Cerebellum :: The 'little brain' at the back. Coordinates movement, balance, posture and motor learning.
+  Anterior Lobe :: The front part of the cerebellum. Mainly regulates muscle tone and limb coordination.
+    - Lingula of cerebellum
+    - Central lobule
+    - Culmen
+    - Wing of central lobule.l
+    - Anterior quadrangular lobule.l
+    - Wing of central lobule.r
+    - Anterior quadrangular lobule.r
+  Posterior Lobe :: The largest lobe. Coordinates skilled, planned movements and supports some cognitive functions.
+    - Declive
+    - Folium of vermis
+    - Tuber of vermis
+    - Pyramis of vermis
+    - Uvula of vermis
+    - Posterior quadrangular lobule.l
+    - Superior semilunar lobule.l
+    - Inferior semilunar lobule.l
+    - Gracile lobule.l
+    - Biventral lobule.l
+    - Tonsil of cerebellum.l
+    - Posterior quadrangular lobule.r
+    - Superior semilunar lobule.r
+    - Inferior semilunar lobule.r
+    - Gracile lobule.r
+    - Biventral lobule.r
+    - Tonsil of cerebellum.r
+  Flocculonodular Lobe :: The oldest part of the cerebellum. Controls balance and eye movements together with the vestibular system.
+    - Nodule of vermis
+    - Flocculus.l
+    - Peduncle of flocculus.l
+    - Flocculus.r
+    - Peduncle of flocculus.r
+  Cerebellar Peduncles :: Fibre bundles that connect the cerebellum to the brainstem.
+    - Superior cerebellar peduncle.l
+    - Superior cerebellar peduncle.r
+Ventricular System :: Connected cavities filled with cerebrospinal fluid (CSF), which cushions and nourishes the brain.
+  - Lateral ventricle.l
+  - Choroid plexus.l
+  - Lateral ventricle.r
+  - Choroid plexus.r
+  - Third ventricle
+  - Aqueduct of midbrain
+  - Fourth ventricle
+  - Central canal
+Spinal Cord :: Carries signals between the brain and the body and handles spinal reflexes.
+  Spinal Grey Matter :: The butterfly-shaped core with motor neurons (anterior horn), sensory neurons (posterior horn) and autonomic neurons.
+    - Anterior horn of spinal cord
+    - Posterior horn of spinal cord
+    - Lateral intermediate substance
+    - Intermediolateral nucleus
+    - Intermediomedial nucleus
+    - Nucleus proprius
+    - Spinal reticular process
+  Spinal White Matter :: Bundles of ascending (sensory) and descending (motor) tracts.
+    Ascending Tracts :: Carry sensory information up to the brain.
+      - Gracile fasciculus
+      - Cuneate fasciculus
+      - Anterior spinothalamic tract
+      - Lateral spinothalamic tract
+      - Anterior spinocerebellar tract
+      - Posterior spinocerebellar tract
+      - Spinotectal tract
+      - Posterolateral tract
+    Descending Tracts :: Carry motor commands down from the brain.
+      - Lateral corticospinal tract
+      - Anterior corticospinal tract
+      - Rubrospinal tract
+      - Tectospinal tract
+      - Lateral vestibulospinal tract
+      - Medial vestibulospinal tract
+      - Lateral reticulospinal tract
+      - Medial reticulospinal tract
+    Propriospinal Tracts :: Short tracts that connect different levels of the spinal cord.
+      - Anterior fasciculus proprius
+      - Lateral fasciculus proprius
+      - Posterior fasciculus proprius
+    White Matter Volume :: The overall white matter of the spinal cord.
+      - White matter of spinal cord
+  Ganglia :: Clusters of neuron cell bodies outside the spinal cord: sensory (dorsal root) ganglia and sympathetic chain ganglia.
+    - Spinal ganglion.l
+    - Ganglia of sympathetic trunk.l
+    - Spinal ganglion.r
+    - Ganglia of sympathetic trunk.r
+Meninges :: Protective membranes. The dura mater forms folds such as the falx cerebri (between the hemispheres) and the tentorium cerebelli (above the cerebellum).
+  - Falx cerebri
+  - Tentorium cerebelli.l
+  - Tentorium cerebelli.r
+  - Spinal dura
+Sensory Organs :: Eye and ear structures included with the model. They aren't part of the brain itself.
+  Eye :: The eyeball and its parts. Light is focused by the cornea and lens onto the retina.
+    - Anterior segment of eyeball.l
+      - Anterior chamber of eyeball.l
+      - Zonular fibres.l
+    - Anterior segment of eyeball.r
+      - Anterior chamber of eyeball.r
+      - Zonular fibres.r
+    - Posterior segment of eyeball.l
+      - Vitreous body.l
+    - Posterior segment of eyeball.r
+      - Vitreous body.r
+    - Cornea.l
+    - Iris.l
+    - Lens.l
+    - Retina.l
+    - Sclera.l
+    - Suspensory ligament of eyeball.l
+    - Cornea.r
+    - Iris.r
+    - Lens.r
+    - Retina.r
+    - Sclera.r
+    - Suspensory ligament of eyeball.r
+  Eye Reference Lines :: Geometric reference lines of the eyeball (axes, equator, meridians).
+    - Equator of eyeball.r
+    - External axis of eyeball
+    - Internal axis of eyeball.r
+    - Meridians of eyeball.r
+  Lacrimal Apparatus :: Produces and drains tears.
+    - Lacrimal canaliculus.l
+      - Ampulla of lacrimal canaliculus.l
+    - Lacrimal canaliculus.r
+      - Ampulla of lacrimal canaliculus.r
+    - Lacrimal gland.l
+    - Lacrimal sac.l
+    - Nasolacrimal duct.l
+    - Lacrimal gland.r
+    - Lacrimal sac.r
+    - Nasolacrimal duct.r
+  Ear :: Inner and middle ear structures for hearing (cochlea) and balance (vestibule).
+    - Cochlea.l
+    - Vestibule.l
+    - Tympanic membrane.l
+    - Auditory tube.l
+    - Cochlea.r
+    - Vestibule.r
+    - Tympanic membrane.r
+    - Auditory tube.r
