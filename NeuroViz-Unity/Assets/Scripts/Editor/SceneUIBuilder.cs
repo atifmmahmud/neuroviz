@@ -11,6 +11,7 @@ namespace NeuroViz.EditorTools
     ///     <see cref="ControlsHelpPanel"/>: controls card + "? Controls" button <br/>
     ///     <see cref="BrainRegionSearch"/>: search field + suggestion dropdown <br/>
     ///     <see cref="BrainRegionPanel"/>: footer <br/>
+    ///     <see cref="FullscreenButton"/>: fullscreen button in the bottom-right corner <br/>
     /// NeuroViz > UI > Build Scene UI only builds what's missing, so edits to existing UI are kept. <br/>
     /// NeuroViz > UI > Rebuild Scene UI deletes the generated UI and builds it again from the code defaults. <br/>
     /// Both are undoable in one step. Save the scene afterwards to keep the result
@@ -27,7 +28,7 @@ namespace NeuroViz.EditorTools
         {
             bool confirmed = EditorUtility.DisplayDialog(
                 "Rebuild Scene UI",
-                "This deletes the generated UI (Drag parts panel, Controls card, search bar, footer) and builds it again from the code defaults.\n\n" +
+                "This deletes the generated UI (Drag parts panel, Controls card, search bar, footer, fullscreen button) and builds it again from the code defaults.\n\n" +
                 "Any changes you made to those objects in the editor will be lost (you can still undo).",
                 "Rebuild", "Cancel");
             if (confirmed) Build(rebuild: true);
@@ -101,6 +102,31 @@ namespace NeuroViz.EditorTools
                 RegisterBuilt(panel, panel.BuildFooter(), "Footer", built);
             }
 
+            FullscreenButton[] fullscreenButtons = FindAll<FullscreenButton>();
+            if (rebuild)
+            {
+                foreach (FullscreenButton fs in fullscreenButtons)
+                {
+                    if (fs != null && fs.name == FullscreenButton.OBJECT_NAME) Undo.DestroyObjectImmediate(fs.gameObject);
+                }
+                fullscreenButtons = FindAll<FullscreenButton>();
+            }
+            if (fullscreenButtons.Length > 0)
+            {
+                skipped.Add("Fullscreen button");
+            }
+            else
+            {
+                Canvas canvas = FindMainCanvas();
+                if (canvas != null)
+                {
+                    GameObject button = FullscreenButton.Build(canvas);
+                    Undo.RegisterCreatedObjectUndo(button, UNDO_NAME);
+                    SetLayerRecursively(button.transform, canvas.gameObject.layer);
+                    built.Add("Fullscreen button");
+                }
+            }
+
             Undo.CollapseUndoOperations(undoGroup);
             if (built.Count > 0) EditorSceneManager.MarkAllScenesDirty();
 
@@ -110,6 +136,23 @@ namespace NeuroViz.EditorTools
                 (built.Count > 0 ? "\n\nSave the scene to keep it." : "");
             Debug.Log("[SceneUIBuilder] " + message.Replace("\n", " "));
             EditorUtility.DisplayDialog("Build Scene UI", message, "OK");
+        }
+
+        /// <summary>
+        /// The screen-space canvas the other UI lives in (the Controls card's canvas, else the first overlay canvas)
+        /// </summary>
+        private static Canvas FindMainCanvas()
+        {
+            foreach (ControlsHelpPanel help in FindAll<ControlsHelpPanel>())
+            {
+                Canvas c = help.GetComponentInParent<Canvas>(true);
+                if (c != null) return c.rootCanvas;
+            }
+            foreach (Canvas c in FindAll<Canvas>())
+            {
+                if (c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay) return c;
+            }
+            return null;
         }
 
         private static T[] FindAll<T>() where T : Object =>

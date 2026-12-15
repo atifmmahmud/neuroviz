@@ -58,7 +58,7 @@ namespace NeuroViz
         /// <summary>
         /// Degrees of rotation per pixel of mouse movement while flying
         /// </summary>
-        public float lookSensitivity = 0.2f;
+        public float lookSensitivity = 0.1f;
 
         /// <summary>
         /// Hide and lock the cursor while flying
@@ -69,7 +69,7 @@ namespace NeuroViz
         /// Degrees of rotation per pixel of mouse movement while orbiting
         /// </summary>
         [Header("Orbit / Pan / Zoom")]
-        public float orbitSensitivity = 0.3f;
+        public float orbitSensitivity = 0.15f;
 
         /// <summary>
         /// 1 = the scene moves exactly with the cursor
@@ -79,12 +79,12 @@ namespace NeuroViz
         /// <summary>
         /// Roughly the fraction of the pivot distance zoomed per scroll notch
         /// </summary>
-        public float scrollZoomSensitivity = 0.15f;
+        public float scrollZoomSensitivity = 0.08f;
 
         /// <summary>
         /// Zoom per pixel for Alt + right mouse drag
         /// </summary>
-        public float dragZoomSensitivity = 0.01f;
+        public float dragZoomSensitivity = 0.005f;
 
         /// <summary>
         /// Closest the camera gets to the pivot; zooming further pushes the pivot forward
