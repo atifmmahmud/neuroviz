@@ -47,7 +47,10 @@ namespace NeuroViz
 
             // Left click to interact with brain areas
             // Use position of mouse
-            if (mouse.leftButton.wasPressedThisFrame)
+            // Alt + click orbits the camera (CameraController)
+            var keyboard = Keyboard.current;
+            bool alt = keyboard != null && (keyboard.leftAltKey.isPressed || keyboard.rightAltKey.isPressed);
+            if (mouse.leftButton.wasPressedThisFrame && !alt)
             {
                 Ray mouseRay = Camera.main.ScreenPointToRay(mouse.position.ReadValue());
                 RaycastHit hit;

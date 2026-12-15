@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 namespace NeuroViz
 {
@@ -54,6 +55,19 @@ namespace NeuroViz
         /// Tint for regions outside the focus when <see cref="outsideFocusMode"/> is Dim
         /// </summary>
         public Color dimColor = new Color(0.42f, 0.44f, 0.50f, 1f); // #6B7080 cool gray
+
+        /// <summary>
+        /// How see-through dimmed regions are (1 = solid, 0 = invisible). Below 1, dimmed renderers temporarily use
+        /// a transparent copy of their material (one copy per source material, shared by every renderer using it)
+        /// </summary>
+        [Range(0f, 1f)]
+        public float dimOpacity = 0.35f;
+
+        /// <summary>
+        /// If true, dimmed regions still write depth, so overlapping dimmed meshes don't show through each other
+        /// (a cleaner "ghost shell"). The focused region is opaque and drawn first, so it's always visible through them
+        /// </summary>
+        public bool dimWritesDepth = true;
 
         /// <summary>
         /// Tint for the focused region when it has no sub-regions (a leaf)
@@ -108,6 +122,21 @@ namespace NeuroViz
         private readonly Dictionary<Collider, bool> originalColliderEnabled = new Dictionary<Collider, bool>();
         private readonly Dictionary<Renderer, Collider> rendererColliders = new Dictionary<Renderer, Collider>();
 
+        /// <summary>
+        /// Each renderer's own materials, restored when it stops being dimmed
+        /// </summary>
+        private readonly Dictionary<Renderer, Material[]> originalMaterials = new Dictionary<Renderer, Material[]>();
+
+        /// <summary>
+        /// Renderers currently using transparent copies
+        /// </summary>
+        private readonly HashSet<Renderer> transparentRenderers = new HashSet<Renderer>();
+
+        /// <summary>
+        /// Transparent copy of each source material, made on first use
+        /// </summary>
+        private readonly Dictionary<Material, Material> transparentCopies = new Dictionary<Material, Material>();
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -136,7 +165,7 @@ namespace NeuroViz
             if (!handleMouseInput) return;
 
             var keyboard = Keyboard.current;
-            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame))
+            if (keyboard != null && !BrainRegionSearch.IsTyping && (keyboard.escapeKey.wasPressedThisFrame || keyboard.backspaceKey.wasPressedThisFrame))
             {
                 GoUp();
             }
@@ -144,6 +173,8 @@ namespace NeuroViz
             var mouse = Mouse.current;
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return; // clicking UI
+            if (keyboard != null && (keyboard.leftAltKey.isPressed || keyboard.rightAltKey.isPressed)) return; // Alt + click orbits the camera
+            if (BrainRegionDragger.Instance != null && BrainRegionDragger.Instance.DragEnabled) return; // the dragger forwards plain clicks on release
             HandleClick(mouse.position.ReadValue());
         }
 
@@ -152,12 +183,16 @@ namespace NeuroViz
         /// </summary>
         public void Initialize()
         {
+            RestoreMaterials(); // so we never record a transparent copy as a renderer's original
+
             foreach (BrainRegion region in rootRegion.GetComponentsInChildren<BrainRegion>(true))
             {
                 region.RefreshLinks();
             }
 
             allRenderers = rootRegion.GetComponentsInChildren<Renderer>(true);
+            originalMaterials.Clear();
+            foreach (Renderer r in allRenderers) originalMaterials[r] = r.sharedMaterials;
             originalRendererEnabled.Clear();
             rendererColliders.Clear();
             foreach (Renderer r in allRenderers)
@@ -206,7 +241,7 @@ namespace NeuroViz
         /// find the lowest region containing both the current focus and the hit, then take its child on the way to the hit. <br/>
         /// So inside the focus you go one level deeper, and outside it you jump to the matching sibling region
         /// </summary>
-        private BrainRegion ResolveClickTarget(BrainRegion hitRegion)
+        public BrainRegion ResolveClickTarget(BrainRegion hitRegion)
         {
             BrainRegion commonAncestor = CurrentFocus;
             while (commonAncestor != null && !hitRegion.IsDescendantOf(commonAncestor))
@@ -280,6 +315,7 @@ namespace NeuroViz
             if (CurrentFocus == null) return;
 
             // Reset to original look
+            RestoreMaterials();
             foreach (Renderer r in allRenderers)
             {
                 if (r == null) continue;
@@ -300,7 +336,8 @@ namespace NeuroViz
                     if (r == null || r.transform.IsChildOf(focusTransform)) continue;
                     if (outsideFocusMode == OutsideFocusMode.Dim)
                     {
-                        Tint(r, dimColor);
+                        MakeTransparent(r);
+                        Tint(r, new Color(dimColor.r, dimColor.g, dimColor.b, dimOpacity));
                     }
                     else
                     {
@@ -333,6 +370,71 @@ namespace NeuroViz
         /// <summary>
         /// Tints a renderer without creating material instances
         /// </summary>
+        /// <summary>
+        /// Swaps <paramref name="r"/> to transparent copies of its materials (only when <see cref="dimOpacity"/> is below 1)
+        /// </summary>
+        private void MakeTransparent(Renderer r)
+        {
+            if (dimOpacity >= 0.999f || !originalMaterials.TryGetValue(r, out Material[] mats)) return;
+
+            var copies = new Material[mats.Length];
+            for (int i = 0; i < mats.Length; i++) copies[i] = GetTransparentCopy(mats[i]);
+            r.sharedMaterials = copies;
+            transparentRenderers.Add(r);
+        }
+
+        /// <summary>
+        /// Puts back the original materials on every renderer that was made transparent
+        /// </summary>
+        private void RestoreMaterials()
+        {
+            foreach (Renderer r in transparentRenderers)
+            {
+                if (r != null && originalMaterials.TryGetValue(r, out Material[] mats)) r.sharedMaterials = mats;
+            }
+            transparentRenderers.Clear();
+        }
+
+        /// <summary>
+        /// A transparent version of <paramref name="source"/> (URP Lit / Simple Lit / Unlit). Other shaders are returned unchanged
+        /// </summary>
+        private Material GetTransparentCopy(Material source)
+        {
+            if (source == null) return null;
+            if (transparentCopies.TryGetValue(source, out Material copy)) return copy;
+            if (!source.HasProperty("_Surface")) return source; // not a URP surface shader: stays solid grey
+
+            copy = new Material(source) { name = source.name + " (Dimmed)" };
+            copy.SetFloat("_Surface", 1f); // Transparent
+            copy.SetFloat("_Blend", 0f);   // Alpha
+            copy.SetFloat("_AlphaClip", 0f);
+            copy.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            copy.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            if (copy.HasProperty("_SrcBlendAlpha")) copy.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            if (copy.HasProperty("_DstBlendAlpha")) copy.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            copy.SetFloat("_ZWrite", dimWritesDepth ? 1f : 0f);
+            copy.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            copy.DisableKeyword("_ALPHATEST_ON");
+            copy.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            copy.SetOverrideTag("RenderType", "Transparent");
+            // After normal transparent objects, so a focused region that already uses a transparent material is drawn before the ghosts around it
+            copy.renderQueue = (int)RenderQueue.Transparent + 50;
+            copy.SetShaderPassEnabled("ShadowCaster", false); // ghosts shouldn't darken what's inside them
+
+            transparentCopies[source] = copy;
+            return copy;
+        }
+
+        private void OnDestroy()
+        {
+            RestoreMaterials();
+            foreach (Material copy in transparentCopies.Values)
+            {
+                if (copy != null) Destroy(copy);
+            }
+            transparentCopies.Clear();
+        }
+
         private void Tint(Renderer r, Color color)
         {
             propertyBlock.Clear();

@@ -115,13 +115,50 @@ namespace NeuroViz
         /// </summary>
         public string emptyDescriptionText = "";
 
+        /// <summary>
+        /// Text used when the footer is built (NeuroViz > UI > Build Scene UI, or at runtime if it wasn't). <br/>
+        /// Once built, edit the footer's text in the scene instead. Leave empty for no footer
+        /// </summary>
+        [Header("Footer")]
+        public string footerText = "Neuroviz v2, Albissus 2026";
+
+        /// <summary>
+        /// Colour used for the footer text and the line above it when the footer is built
+        /// </summary>
+        public Color footerColor = new Color32(0x8B, 0x91, 0xA6, 0xFF);
+
+        /// <summary>
+        /// The footer's text (built by <see cref="BuildFooter"/>)
+        /// </summary>
+        public TextMeshProUGUI footerLabel;
+
+        /// <summary>
+        /// Word in the footer that becomes a clickable link (first match, case ignored). Leave empty for no link
+        /// </summary>
+        public string footerLinkWord = "Albissus";
+
+        /// <summary>
+        /// Web address opened when <see cref="footerLinkWord"/> is clicked
+        /// </summary>
+        public string footerLinkUrl = "https://albissus.ca";
+
+        /// <summary>
+        /// Colour of the link text (it's also underlined)
+        /// </summary>
+        public Color footerLinkColor = new Color32(0xA3, 0xA6, 0xFF, 0xFF);
+
         private readonly List<Button> spawnedButtons = new List<Button>();
         private bool isBound;
 
         private void OnEnable() => Bind();
 
         // Start runs after every Awake, so the navigator singleton exists by now even if it wasn't assigned
-        private void Start() => Bind();
+        private void Start()
+        {
+            Bind();
+            if (footerLabel == null) BuildFooter();
+            SetUpFooterLink();
+        }
 
         private void OnDisable()
         {
@@ -148,6 +185,72 @@ namespace NeuroViz
 
             UpdateViewModeButtons(navigator.outsideFocusMode);
             if (navigator.CurrentFocus != null) Refresh(navigator.CurrentFocus);
+        }
+
+        /// <summary>
+        /// Turns <see cref="footerLinkWord"/> in the footer into a clickable link to <see cref="footerLinkUrl"/>. <br/>
+        /// Done at runtime so the footer text in the scene stays plain and easy to edit
+        /// </summary>
+        private void SetUpFooterLink()
+        {
+            if (footerLabel == null || string.IsNullOrEmpty(footerLinkWord) || string.IsNullOrEmpty(footerLinkUrl)) return;
+
+            string text = footerLabel.text;
+            if (!text.Contains("<link"))
+            {
+                int index = text.IndexOf(footerLinkWord, System.StringComparison.OrdinalIgnoreCase);
+                if (index < 0) return;
+                string word = text.Substring(index, footerLinkWord.Length);
+                string color = ColorUtility.ToHtmlStringRGB(footerLinkColor);
+                footerLabel.text = text.Substring(0, index)
+                    + $"<link=\"{footerLinkUrl}\"><color=#{color}><u>{word}</u></color></link>"
+                    + text.Substring(index + footerLinkWord.Length);
+            }
+
+            footerLabel.richText = true;
+            footerLabel.raycastTarget = true; // needed to receive clicks
+            if (!footerLabel.TryGetComponent(out TMPLinkOpener _)) footerLabel.gameObject.AddComponent<TMPLinkOpener>();
+        }
+
+        /// <summary>
+        /// Adds a "Footer" group (thin divider + <see cref="footerText"/>) as the last item in the panel's layout and assigns <see cref="footerLabel"/>. <br/>
+        /// The sub-region list stretches to fill the panel, so this ends up at the bottom. Works in Edit mode (used by NeuroViz > UI > Build Scene UI)
+        /// </summary>
+        /// <returns>The footer GameObject, or null if <see cref="footerText"/> is empty</returns>
+        public GameObject BuildFooter()
+        {
+            if (string.IsNullOrEmpty(footerText)) return null;
+
+            var footer = new GameObject("Footer", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            footer.transform.SetParent(transform, false);
+            footer.transform.SetAsLastSibling();
+            VerticalLayoutGroup layout = footer.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 6f;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            var divider = new GameObject("Divider", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            divider.transform.SetParent(footer.transform, false);
+            Image line = divider.GetComponent<Image>();
+            line.color = new Color(footerColor.r, footerColor.g, footerColor.b, 0.25f);
+            line.raycastTarget = false;
+            LayoutElement lineLayout = divider.GetComponent<LayoutElement>();
+            lineLayout.minHeight = lineLayout.preferredHeight = 1f;
+
+            var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            label.transform.SetParent(footer.transform, false);
+            TextMeshProUGUI text = label.GetComponent<TextMeshProUGUI>();
+            text.font = titleText != null ? titleText.font : TMP_Settings.defaultFontAsset;
+            text.text = footerText;
+            text.fontSize = 12f;
+            text.color = footerColor;
+            text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false;
+
+            footerLabel = text;
+            return footer;
         }
 
         /// <summary>

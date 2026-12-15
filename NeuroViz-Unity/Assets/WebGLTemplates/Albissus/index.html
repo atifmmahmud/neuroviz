@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="theme-color" content="#1c1c1c" />
+	<title>NeuroViz · Albissus</title>
+	<meta name="description" content="NeuroViz is an interactive 3D model of the brain by Albissus. Explore brain anatomy region by region in your browser." />
+	<link rel="canonical" href="https://albissus.ca/neuroviz/" />
+	<link rel="icon" href="TemplateData/favicon.ico" sizes="any" />
+	<link rel="icon" type="image/png" href="TemplateData/albissus-dots.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="TemplateData/style.css" />
+
+	<!-- Open Graph -->
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Albissus" />
+	<meta property="og:title" content="NeuroViz · Albissus" />
+	<meta property="og:description" content="An interactive 3D model of the brain for learning anatomy, in your browser." />
+	<meta property="og:url" content="https://albissus.ca/neuroviz/" />
+	<meta property="og:image" content="https://albissus.ca/img/albissus-dots.png" />
+	<meta property="og:locale" content="en_CA" />
+	<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+	<a class="skip-link" href="#app">Skip to the app</a>
+
+	<header class="site-header">
+		<div class="site-header__inner">
+			<div class="brand-group">
+				<a href="https://albissus.ca/" class="brand" aria-label="Albissus home">
+					<span class="brand__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+					<span class="brand__word">albissus</span>
+				</a>
+				<span class="brand__crumb" aria-hidden="true">/</span>
+				<span class="brand__product">neuroviz</span>
+			</div>
+			<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+				<span></span><span></span><span></span>
+				<span class="visually-hidden">Menu</span>
+			</button>
+			<nav class="site-nav" id="siteNav">
+				<a href="#about">About</a>
+				<a href="https://albissus.ca/#work">What we do</a>
+				<a href="https://albissus.ca/#contact" class="site-nav__cta">Get in touch</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main">
+
+		<!-- App -->
+		<section id="app" class="stage">
+			<div class="stage__inner">
+				<div class="stage__head">
+					<div>
+						<p class="eyebrow">3D web app &nbsp;·&nbsp; Brain anatomy</p>
+						<h1 class="stage__title">NeuroViz</h1>
+					</div>
+					<div class="stage__actions">
+						<a href="#about" class="btn btn--ghost">How it works</a>
+						<button type="button" class="btn btn--primary" id="fullscreenButton" disabled>Fullscreen</button>
+					</div>
+				</div>
+
+				<div class="frame" id="unity-container">
+					<canvas id="unity-canvas" tabindex="-1" aria-label="NeuroViz 3D brain viewer"></canvas>
+
+					<div class="loader" id="unity-loading">
+						<span class="loader__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<p class="loader__label">Loading NeuroViz</p>
+						<div class="loader__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="unity-progress">
+							<div class="loader__fill" id="unity-progress-fill"></div>
+						</div>
+						<p class="loader__pct" id="unity-progress-text">0%</p>
+					</div>
+
+					<div class="banner" id="unity-warning" role="status" aria-live="polite"></div>
+				</div>
+
+				<p class="stage__note" id="mobileNote" hidden>NeuroViz works best on a computer with a mouse and keyboard.</p>
+			</div>
+		</section>
+
+		<!-- About -->
+		<section id="about" class="section section--paper">
+			<div class="section__inner">
+				<p class="eyebrow eyebrow--dark">About NeuroViz</p>
+				<h2 class="section__title">Explore the brain one region at a time.</h2>
+				<p class="section__lede">NeuroViz is an interactive 3D model of the brain for learning anatomy. You start with the whole brain and click down through the hemispheres, lobes and gyri, with a short description of what each region does. It runs in the browser, so there is nothing to install.</p>
+
+				<div class="grid grid--3">
+					<article class="card">
+						<div class="card__mark" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M12 11l-6 6M12 11l6 6"/></svg>
+						</div>
+						<h3 class="card__title">Drill down</h3>
+						<p class="card__text">Click a region to focus it. Each of its parts gets its own colour, and the side panel lists them with a description and a back button.</p>
+					</article>
+					<article class="card">
+						<div class="card__mark" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 2.5"/><circle cx="12" cy="12" r="3"/></svg>
+						</div>
+						<h3 class="card__title">See inside</h3>
+						<p class="card__text">Fade the regions around your selection to see-through grey, or hide them, to reach deep structures like the hippocampus and amygdala.</p>
+					</article>
+					<article class="card">
+						<div class="card__mark" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+						</div>
+						<h3 class="card__title">Search and rearrange</h3>
+						<p class="card__text">Type a region's name or initials and the camera moves to it. Search copes with typos. You can also drag parts out of place and reset them afterwards.</p>
+					</article>
+				</div>
+
+				<div class="controls">
+					<h3 class="controls__title">Controls</h3>
+					<dl class="controls__list">
+						<div><dt><kbd>Right mouse</kbd> + <kbd>W A S D</kbd></dt><dd>Look around and fly</dd></div>
+						<div><dt><kbd>Alt</kbd> + <kbd>Left drag</kbd></dt><dd>Orbit</dd></div>
+						<div><dt><kbd>Middle mouse</kbd></dt><dd>Pan</dd></div>
+						<div><dt><kbd>Scroll</kbd></dt><dd>Zoom</dd></div>
+						<div><dt><kbd>Left click</kbd></dt><dd>Select a region</dd></div>
+						<div><dt><kbd>Esc</kbd></dt><dd>Go up a level</dd></div>
+						<div><dt><kbd>F</kbd></dt><dd>Frame the selected region</dd></div>
+						<div><dt><kbd>H</kbd></dt><dd>Show or hide the in-app controls</dd></div>
+					</dl>
+				</div>
+
+				<p class="credits">3D model: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>, the libre 3D atlas of anatomy (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), based on BodyParts3D © The Database Center for Life Science.</p>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="site-footer__inner">
+			<a href="https://albissus.ca/" aria-label="Albissus home"><img class="site-footer__logo" src="TemplateData/albissus-logo.png" alt="Albissus" width="500" height="500" /></a>
+			<p>&copy; <span id="year"></span> Albissus. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script>
+		document.getElementById('year').textContent = new Date().getFullYear();
+
+		// Mobile nav, same as albissus.ca
+		var navToggle = document.getElementById('navToggle');
+		var siteNav = document.getElementById('siteNav');
+		navToggle.addEventListener('click', function () {
+			var open = siteNav.classList.toggle('is-open');
+			navToggle.setAttribute('aria-expanded', open);
+		});
+		siteNav.querySelectorAll('a').forEach(function (link) {
+			link.addEventListener('click', function () {
+				siteNav.classList.remove('is-open');
+				navToggle.setAttribute('aria-expanded', 'false');
+			});
+		});
+
+		// ---------------------------------------------------------------- Unity
+		var canvas = document.querySelector('#unity-canvas');
+		var loadingBar = document.querySelector('#unity-loading');
+		var progressBar = document.querySelector('#unity-progress');
+		var progressFill = document.querySelector('#unity-progress-fill');
+		var progressText = document.querySelector('#unity-progress-text');
+		var warningBanner = document.querySelector('#unity-warning');
+		var fullscreenButton = document.querySelector('#fullscreenButton');
+
+		// Right mouse is used to look around, so don't open the browser menu on the canvas
+		canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+		// Shows a message over the app. type: 'error' stays until dismissed, 'warning' fades after 5 s
+		function unityShowBanner(msg, type) {
+			var div = document.createElement('div');
+			div.className = 'banner__msg' + (type === 'error' ? ' banner__msg--error' : '');
+			div.textContent = msg;
+			warningBanner.appendChild(div);
+			warningBanner.classList.add('is-visible');
+			if (type === 'warning') {
+				setTimeout(function () {
+					warningBanner.removeChild(div);
+					if (!warningBanner.children.length) warningBanner.classList.remove('is-visible');
+				}, 5000);
+			}
+		}
+
+		var buildUrl = 'Build';
+		var loaderUrl = buildUrl + '/{{{ LOADER_FILENAME }}}';
+		var config = {
+			arguments: [],
+			dataUrl: buildUrl + '/{{{ DATA_FILENAME }}}',
+			frameworkUrl: buildUrl + '/{{{ FRAMEWORK_FILENAME }}}',
+#if USE_THREADS
+			workerUrl: buildUrl + '/{{{ WORKER_FILENAME }}}',
+#endif
+#if USE_WASM
+			codeUrl: buildUrl + '/{{{ CODE_FILENAME }}}',
+#endif
+#if SYMBOLS_FILENAME
+			symbolsUrl: buildUrl + '/{{{ SYMBOLS_FILENAME }}}',
+#endif
+			streamingAssetsUrl: 'StreamingAssets',
+			companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+			productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+			productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+			showBanner: unityShowBanner,
+		};
+
+		if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+			document.getElementById('mobileNote').hidden = false;
+		}
+
+		var script = document.createElement('script');
+		script.src = loaderUrl;
+		script.onload = function () {
+			createUnityInstance(canvas, config, function (progress) {
+				var pct = Math.round(progress * 100);
+				progressFill.style.width = pct + '%';
+				progressText.textContent = pct + '%';
+				progressBar.setAttribute('aria-valuenow', pct);
+			}).then(function (unityInstance) {
+				loadingBar.classList.add('is-done');
+				setTimeout(function () { loadingBar.hidden = true; }, 400);
+				fullscreenButton.disabled = false;
+				fullscreenButton.onclick = function () { unityInstance.SetFullscreen(1); };
+			}).catch(function (message) {
+				unityShowBanner('NeuroViz could not start: ' + message, 'error');
+			});
+		};
+		script.onerror = function () {
+			unityShowBanner('NeuroViz could not be downloaded. Please check your connection and reload the page.', 'error');
+		};
+		document.body.appendChild(script);
+	</script>
+</body>
+</html>
